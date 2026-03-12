@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmed Luxury Timepieces | Premium Watches</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-color: #050505;
+            --card-bg: #111111;
+            --gold-primary: #D4AF37;
+            --gold-light: #F4C430;
+            --gold-dark: #AA8C2C;
+            --text-white: #ffffff;
+            --text-gray: #b3b3b3;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            font-family: var(--font-body);
+            line-height: 1.6;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--gold-primary);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: rgba(5, 5, 5, 0.95);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            font-family: var(--font-heading);
+            letter-spacing: 2px;
+            color: var(--gold-primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a:hover {
+            color: var(--gold-primary);
+        }
+
+        .cta-btn {
+            background: linear-gradient(45deg, var(--gold-dark), var(--gold-primary));
+            color: #000;
+            padding: 10px 25px;
+            border-radius: 2px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .cta-btn:hover {
+            background: linear-gradient(45deg, var(--gold-primary), var(--gold-light));
+            transform: translateY(-2px);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?q=80&w=1974&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        /* --- COLLECTION SECTION --- */
+        .collection {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--gold-primary);
+            margin: 15px auto 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .watch-card {
+            background-color: var(--card-bg);
+            border: 1px solid #222;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .watch-card:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .watch-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            filter: grayscale(20%);
+            transition: 0.4s;
+        }
+
+        .watch-card:hover .watch-img {
+            filter: grayscale(0%);
+        }
+
+        .watch-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .watch-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--text-white);
+        }
+
+        .price {
+            color: var(--gold-primary);
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .buy-btn {
+            display: inline-block;
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .buy-btn:hover {
+            background-color: var(--gold-primary);
+            color: #000;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about {
+            background-color: #0a0a0a;
+            padding: 80px 5%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border: 2px solid var(--gold-primary);
+            padding: 10px;
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact {
+            padding: 80px 5%;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1547996663-b8558e6e3c9f?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .contact-box {
+            background-color: rgba(0,0,0,0.8);
+            padding: 40px;
+            border: 1px solid var(--gold-primary);
+            display: inline-block;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .phone-number {
+            font-size: 2.5rem;
+            color: var(--gold-primary);
+            font-family: var(--font-heading);
+            margin: 20px 0;
+            display: block;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #000;
+            padding: 40px 5%;
+            text-align: center;
+            border-top: 1px solid #222;
+            color: var(--text-gray);
+        }
+
+        footer p span {
+            color: var(--gold-primary);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav { display: none; } /* Simplified for mobile */
+            .logo { font-size: 1.4rem; }
+            .phone-number { font-size: 1.8rem; }
+        }
+    </style>
+    <!-- Importing Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">AHMED WATCHES</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#collection">Collection</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+        <a href="tel:03047220122" class="cta-btn">Call Now</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Timeless Elegance</h1>
+        <p>Experience the finest craftsmanship. Premium timepieces designed for the distinguished gentleman.</p>
+        <a href="#collection" class="cta-btn">View Collection</a>
+    </section>
+
+    <!-- Collection Section -->
+    <section class="collection" id="collection">
+        <h2 class="section-title">The Royal Collection</h2>
+        <div class="grid">
+            <!-- Product 1 -->
+            <div class="watch-card">
+                <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=2080&auto=format&fit=crop" alt="Gold Watch" class="watch-img">
+                <div class="watch-info">
+                    <h3>The Midnight Gold</h3>
+                    <span class="price">PKR 45,000</span>
+                    <a href="tel:03047220122" class="buy-btn">Order Now</a>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="watch-card">
+                <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?q=80&w=1999&auto=format&fit=crop" alt="Luxury Watch" class="watch-img">
+                <div class="watch-info">
+                    <h3>The Royal Oak</h3>
+                    <span class="price">PKR 62,000</span>
+                    <a href="tel:03047220122" class="buy-btn">Order Now</a>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="watch-card">
+                <img src="https://images.unsplash.com/photo-1619134778706-c27e06164812?q=80&w=2070&auto=format&fit=crop" alt="Black Watch" class="watch-img">
+                <div class="watch-info">
+                    <h3>The Obsidian Chrono</h3>
+                    <span class="price">PKR 38,000</span>
+                    <a href="tel:03047220122" class="buy-btn">Order Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?q=80&w=2036&auto=format&fit=crop" alt="Ahmed Watches Workshop">
+        </div>
+        <div class="about-text">
+            <h2>About Ahmed Watches</h2>
+            <p>Welcome to Ahmed Luxury Timepieces. We specialize in bringing you the finest selection of premium watches that combine classic design with modern precision.</p>
+            <p>Every watch in our collection is curated to ensure you make a statement. Whether you are looking for a gift or a treat for yourself, we offer the best quality in the market.</p>
+            <a href="tel:03047220122" class="cta-btn">Contact Ahmed</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="contact-box">
+            <h2>Ready to Upgrade Your Style?</h2>
+            <p>Contact us today to place your order or for inquiries.</p>
+            <a href="tel:03047220122" class="phone-number">0304-7220122</a>
+            <p>Available 24/7 for Premium Service</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 <span>Ahmed Luxury Timepieces</span>. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
